@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Galería — Dolcevitta</title>
+  <style>
+    :root{
+      --accent:#111;
+      --muted:#666;
+      --gap:18px;
+      --max-width:1100px;
+    }
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:#fff;
+      color:var(--accent);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* Layout */
+    .container{max-width:var(--max-width);margin:0 auto;padding:28px;}
+    header.site-hero{
+      background:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px 0;
+      border-bottom:1px solid #eee;
+    }
+    .hero-inner{width:100%;max-width:1000px;display:flex;gap:20px;align-items:center;}
+    .hero-img{flex:1;display:block;overflow:hidden;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,0.06);}
+    .hero-img img{width:100%;height:auto;display:block;object-fit:cover;}
+
+    nav.top-nav{display:flex;gap:12px;align-items:center;justify-content:flex-end;font-size:0.95rem;}
+    nav.top-nav a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:6px;}
+    nav.top-nav a:hover{color:var(--accent);background:#f6f6f6}
+
+    main{padding:28px 0;}
+    h1,h2,h3{margin:0 0 12px 0;font-weight:600}
+    p{margin:0 0 14px 0;color:var(--muted)}
+
+    /* Projects grid */
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--gap);margin-top:18px}
+    .project-card{background:#fff;border:1px solid #f0f0f0;border-radius:8px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,0.03);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+    .project-card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(0,0,0,0.06)}
+    .project-card img{width:100%;height:220px;object-fit:cover;display:block}
+    .project-card .meta{padding:12px}
+    .project-card .title{font-weight:600;font-size:0.98rem;color:var(--accent)}
+    .project-card .subtitle{font-size:0.85rem;color:var(--muted);margin-top:6px}
+
+    /* About & Contact */
+    .about-contact{display:grid;grid-template-columns:1fr 320px;gap:28px;margin-top:28px}
+    .about{background:#fff;padding:18px;border-radius:8px;border:1px solid #f0f0f0}
+    .contact{background:#fff;padding:18px;border-radius:8px;border:1px solid #f0f0f0}
+    .contact a{display:inline-block;margin-bottom:8px;color:#0a66c2;text-decoration:none}
+    .contact a.instagram{color:#E1306C}
+    .contact a.facebook{color:#1877F2}
+
+    /* Lightbox */
+    .lightbox{
+      position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.75);z-index:1200;padding:20px;
+    }
+    .lightbox.open{display:flex}
+    .lightbox img{max-width:95%;max-height:90%;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+    .lightbox .close{position:absolute;top:18px;right:18px;color:#fff;font-size:20px;background:transparent;border:0;cursor:pointer}
+
+    /* Responsive tweaks */
+    @media (max-width:880px){
+      .about-contact{grid-template-columns:1fr}
+      .hero-inner{flex-direction:column}
+      .project-card img{height:180px}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-hero">
+    <div class="container hero-inner">
+      <div style="flex:1">
+        <h1 style="font-size:1.4rem;margin-bottom:6px">Galería Dolcevitta</h1>
+        <nav class="top-nav" aria-label="Navegación">
+          <a href="#proyectos">Proyectos</a>
+          <a href="#acerca">Acerca de</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+      </div>
+
+      <!-- Hero image: archivo W26-06-10 -->
+      <figure class="hero-img" aria-hidden="false">
+        <img src="images/W26-06-10.jpg" alt="Hero — W26-06-10">
+      </figure>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Proyectos -->
+    <section id="proyectos" aria-labelledby="proyectos-title">
+      <h2 id="proyectos-title">Proyectos</h2>
+      <p>Selección de trabajos recientes.</p>
+
+      <div class="projects">
+        <!-- Cada tarjeta corresponde a un archivo solicitado -->
+        <article class="project-card" data-src="images/bookwall.jpg" tabindex="0">
+          <img src="images/bookwall.jpg" alt="Proyecto — bookwall">
+          <div class="meta">
+            <div class="title">bookwall</div>
+            <div class="subtitle">Mural urbano</div>
+          </div>
+        </article>
+
+        <article class="project-card" data-src="images/AddText_06-06.jpg" tabindex="0">
+          <img src="images/AddText_06-06.jpg" alt="Proyecto — AddText_06-06">
+          <div class="meta">
+            <div class="title">AddText_06-06</div>
+            <div class="subtitle">Intervención tipográfica</div>
+          </div>
+        </article>
+
+        <article class="project-card" data-src="images/9-03.54.38.jpg" tabindex="0">
+          <img src="images/9-03.54.38.jpg" alt="Proyecto — 9-03.54.38">
+          <div class="meta">
+            <div class="title">9-03.54.38</div>
+            <div class="subtitle">Serie fotográfica</div>
+          </div>
+        </article>
+
+        <article class="project-card" data-src="images/AddText_41.14.jpg" tabindex="0">
+          <img src="images/AddText_41.14.jpg" alt="Proyecto — AddText_41.14">
+          <div class="meta">
+            <div class="title">AddText_41.14</div>
+            <div class="subtitle">Collage y stencil</div>
+          </div>
+        </article>
+
+        <article class="project-card" data-src="images/Adoro_respiro.jpg" tabindex="0">
+          <img src="images/Adoro_respiro.jpg" alt="Proyecto — Adoro_respiro">
+          <div class="meta">
+            <div class="title">Adoro_respiro</div>
+            <div class="subtitle">Mural poético</div>
+          </div>
+        </article>
+
+        <article class="project-card" data-src="images/wouuuw.jpg" tabindex="0">
+          <img src="images/wouuuw.jpg" alt="Proyecto — wouuuw">
+          <div class="meta">
+            <div class="title">wouuuw</div>
+            <div class="subtitle">Intervención visual</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="about-contact">
+      <!-- Acerca de -->
+      <section id="acerca" class="about" aria-labelledby="acerca-title">
+        <h3 id="acerca-title">Acerca de</h3>
+        <p><strong>Con aerosol, botes de pintura y stencils elaborados con precisión quirúrgica, el pulso del artista resuena con el latido de la ciudad.</strong></p>
+        <p>Cada trazo es a la vez una declaración íntima y pública, una geografía de afectos que transforma el asfalto en memoria.</p>
+      </section>
+
+      <!-- Contacto -->
+      <aside id="contacto" class="contact" aria-labelledby="contacto-title">
+        <h3 id="contacto-title">Contactos</h3>
+        <p>Redes sociales</p>
+        <p>
+          <a class="instagram" href="https://www.instagram.com/dolcevitta" target="_blank" rel="noopener noreferrer">Instagram — <strong>@dolcevitta</strong></a><br>
+          <a class="facebook" href="https://www.facebook.com/dolcevitta" target="_blank" rel="noopener noreferrer">Facebook — <strong>dolcevitta</strong></a>
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Lightbox modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="close" id="lb-close" aria-label="Cerrar">✕</button>
+    <img id="lb-img" src="" alt="">
+  </div>
+
+  <script>
+    // Lightbox behavior for project cards
+    (function(){
+      const cards = document.querySelectorAll('.project-card');
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbClose = document.getElementById('lb-close');
+
+      function openLightbox(src, alt){
+        lbImg.src = src;
+        lbImg.alt = alt || '';
+        lb.classList.add('open');
+        lb.setAttribute('aria-hidden','false');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeLightbox(){
+        lb.classList.remove('open');
+        lb.setAttribute('aria-hidden','true');
+        lbImg.src = '';
+        document.body.style.overflow = '';
+      }
+
+      cards.forEach(card=>{
+        const img = card.querySelector('img');
+        const src = card.getAttribute('data-src') || img.src;
+        const alt = img.alt || '';
+        card.addEventListener('click',()=> openLightbox(src, alt));
+        card.addEventListener('keydown', (e)=>{
+          if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(src, alt); }
+        });
+      });
+
+      lbClose.addEventListener('click', closeLightbox);
+      lb.addEventListener('click', (e)=> { if(e.target === lb) closeLightbox(); });
+      document.addEventListener('keydown', (e)=> { if(e.key === 'Escape') closeLightbox(); });
+    })();
+  </script>
+</body>
+</html>
